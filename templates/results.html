@@ -1,0 +1,16 @@
+ {% extends "layout.html" %}         
+          
+  {% block content1 %}     
+          
+         <!-- Display og img-->
+        <img src="{{ file }}" alt = 'Original Image'>
+
+  {% endblock %}
+{% block content2 %}
+  <!-- Diaplay result img-->
+   <img src = "{{result}}" alt = 'Image with vehicles detected'>
+{% endblock %}
+
+{%block clear%}
+    <button type="reset">  Clear</button>
+{% endblock %}

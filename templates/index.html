@@ -1,0 +1,14 @@
+ {% extends "layout.html" %}         
+          
+  {% block content1 %}     
+          
+          <form action="{{ url_for('upload') }}" method="post" enctype="multipart/form-data">
+            <p>Enter image here</p>
+            <input type="file" name="Image" id="Image" accept="image/*" required>
+            <button type="submit">Upload</button>
+          </form>
+
+  {% endblock %}
+{% block content2 %}
+  <p>Results will be shown here</p>
+{% endblock %}

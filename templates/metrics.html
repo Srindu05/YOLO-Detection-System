@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>DAWNVision Metrics</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class = 'bg'>
+    <header class="top-banner">
+        DAWNVision
+        <a href="{{ url_for('index') }}"> Return to main page</a>
+    </header>
+    <!-- img 1 - confusion, 2 - f1, 3 - PR, 4 - p , 5 r-->
+     <div class="image-container">
+    <img src="{{ url_for('static', filename='metrics/confusion_matrix_normalized.png') }}" alt='confusion matrix' class = 'graph no1'>
+    <p class = 'no2 exp'>This graph shows how accurately the model classifies each object category. The diagonal cells represent correct predictions, while off-diagonal cells indicate misclassifications. Darker diagonal squares mean higher accuracy, helping visualize which classes the model confuses most often.</p>
+    <img src="{{ url_for('static', filename='metrics/F1_curve.png') }}" alt='f1 curve' class="graph no2">
+    <p class = 'no1 exp'>  The F1–Confidence curve shows how the F1 score varies with detection confidence. It helps find the optimal confidence threshold balancing precision and recall. The peak point gives the best threshold where the model achieves maximum overall F1 performance across all detected classes.
+s  </p>
+    <img src = "{{url_for ('static', filename = 'metrics/PR_curve.png')}}" alt = 'PR curve' class="graph no1">
+    <p class = 'no2 exp'>This curve illustrates the balance between precision and recall across different confidence thresholds. Each line represents a class, showing how performance varies as detection confidence changes. The area under each curve indicates average precision (AP), and the mean across classes gives the overall mAP@0.5</p>
+    <img src = "{{url_for('static', filename = 'metrics/P_curve.png')}}" alt = 'P curve' class="graph no2">
+    <p class = 'no1 exp'>The Precision-Confidence curve illustrates the trade-off between precision and confidence in object detection. It plots precision (accuracy of detections) against the confidence threshold. Each line represents a class. The blue line shows the aggregate. It helps choose a confidence threshold that maximizes precision while maintaining acceptable recall.</p>
+    <img src = "{{url_for('static', filename = 'metrics/R_curve.png')}}" alt = 'R curve' class="graph no1">
+    <p class = 'no2 exp'>The Recall-Confidence curve visualizes object detection performance. It plots recall (detection rate) against confidence threshold. Each line represents a class (truck, person, etc.). The blue line shows the aggregate performance. The curve helps determine the optimal confidence threshold for balancing precision and recall.</p>
+     </div>
+  </div>
+</body>
+</html>
